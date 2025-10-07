@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Discount & MOV Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="card">
+      <div class="card-header">
+        <h1>🍽️ Discount & MOV Calculator</h1>
+        <span class="tag">Lightweight • Client-side • No libraries</span>
+      </div>
+      <p class="muted">
+        Calculate Minimum Order Value (MOV) checks and apply percentage or fixed discounts
+        with category-specific caps. Categories: <strong>Main Dishes</strong>,
+        <strong>Side Dishes</strong>, <strong>Drinks</strong>. Rules persist in your browser (localStorage).
+      </p>
+    </header>
+
+    <main class="grid">
+      <section class="card" id="rulesCard">
+        <div class="card-header">
+          <h2>🛠️ Rules per Category</h2>
+          <div style="display:flex;gap:8px">
+            <button class="ghost" id="exportRulesBtn">Export</button>
+            <label for="importRules" class="pill" style="cursor:pointer">
+              Import JSON<input id="importRules" type="file" accept="application/json" style="display:none">
+            </label>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Min Order Value (MOV)</th>
+              <th>Discount Type</th>
+              <th>Discount Value</th>
+              <th>Max Discount</th>
+            </tr>
+          </thead>
+          <tbody id="rulesBody"></tbody>
+        </table>
+
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+          <button class="ghost" id="resetDefaultsBtn">Reset to Defaults</button>
+          <button id="saveRulesBtn">Save Rules</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>🧮 Single Order Calculator</h2>
+          <span class="muted">Quick check for one order</span>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Category</label>
+            <select id="calcCategory"></select>
+          </div>
+          <div>
+            <label>Order Value</label>
+            <input id="calcOrderValue" type="number" step="0.01" min="0" placeholder="e.g., 30" />
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="success" id="calcBtn">Calculate</button>
+          <button class="ghost" id="clearBtn">Clear</button>
+        </div>
+
+        <div class="kpi" style="margin-top:14px" id="kpiRow" hidden>
+          <div class="item"><div class="muted">MOV</div><div class="value" id="kpiMov">$0.00</div></div>
+          <div class="item"><div class="muted">Raw Discount</div><div class="value" id="kpiRaw">$0.00</div></div>
+          <div class="item"><div class="muted">Capped Discount</div><div class="value" id="kpiCap">$0.00</div></div>
+          <div class="item"><div class="muted">Final Price</div><div class="value" id="kpiFinal">$0.00</div></div>
+        </div>
+        <p id="calcMsg" class="muted" style="margin-top:10px"></p>
+      </section>
+
+      <section class="card" style="grid-column:1/-1">
+        <div class="card-header">
+          <h2>🧪 Sample Dataset</h2>
+          <div style="display:flex;gap:8px">
+            <button id="recalcSampleBtn" class="success">Recalculate Sample</button>
+            <button id="addSampleRowBtn" class="ghost">Add Row</button>
+            <button id="downloadCsvBtn" class="ghost">Download CSV</button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Category</th>
+              <th>Order Value</th>
+              <th>Discount Applied</th>
+              <th>Final Price</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="sampleBody"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <p class="footer">Created with 💙 — by JHalliwel </p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
